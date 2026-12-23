@@ -18,7 +18,7 @@ use Exception;
  * @ingroup     activityReport
  *
  * ClaudetteMcp connects an AI assistant to the blog. Read only, like the list of the admin page.
- * The failed attempts on password protected entries are never sent: their log holds the tried password.
+ * The failed attempts on password protected entries are never sent: before 3.10 their log held the tried password.
  * These classes are only loaded by ClaudetteMcp, which is not required by activityReport.
  *
  * @author      Jean-Christian Denis

@@ -93,8 +93,8 @@ msgid "Post protection"
 msgstr "Protection des billets"
 
 #: src/ActivityBehaviors.php:116
-msgid "An attempt failed on a passworded post with password \"%s\" at \"%s\""
-msgstr "Une tentative a échoué sur un billet protégé par mot de passe avec l'essai \"%s\" à l'adresse \"%s\""
+msgid "An attempt failed on a passworded post at \"%s\""
+msgstr "Une tentative a échoué sur un billet protégé par mot de passe à l'adresse \"%s\""
 
 #: src/ActivityBehaviors.php:126
 msgid "comment creation"

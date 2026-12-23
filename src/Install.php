@@ -6,6 +6,7 @@ namespace Dotclear\Plugin\activityReport;
 
 use Dotclear\App;
 use Dotclear\Database\Statement\DropStatement;
+use Dotclear\Database\Statement\SelectStatement;
 use Dotclear\Database\Statement\TruncateStatement;
 use Dotclear\Helper\Process\TraitProcess;
 use Exception;
@@ -54,11 +55,42 @@ class Install
 
             App::db()->structure()->synchronize($s);
 
+            self::cleanPasswords();
+
             return true;
         } catch (Exception $e) {
             App::error()->add($e->getMessage());
 
             return false;
+        }
+    }
+
+    /**
+     * Remove tried passwords from logs of protected entries, saved before 3.10.
+     */
+    private static function cleanPasswords(): void
+    {
+        $current = App::version()->getVersion(My::id());
+        if ($current === '' || version_compare($current, '3.10', '>=')) {
+            return;
+        }
+
+        $table = App::db()->con()->prefix() . My::ACTIVITY_TABLE_NAME;
+        $sql   = new SelectStatement();
+        $rs    = $sql->from($table)
+            ->columns(['activity_id', 'activity_logs'])
+            ->where('activity_group = ' . $sql->quote('post'))
+            ->and('activity_action = ' . $sql->quote('protection'))
+            ->select();
+
+        while ($rs?->fetch()) {
+            // Old logs are password then URL
+            $logs = json_decode($rs->strField('activity_logs'), true);
+            if (is_array($logs) && count($logs) > 1) {
+                $cur = App::db()->con()->openCursor($table);
+                $cur->setField('activity_logs', json_encode([end($logs)]));
+                $cur->update('WHERE activity_id = ' . $rs->intField('activity_id'));
+            }
         }
     }
 

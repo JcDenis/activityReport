@@ -18,7 +18,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 ## Structure
 
 * `src/ClaudetteMcp/ListActivity.php`: tool `list_activity` for the plugin ClaudetteMcp (read only, never required),
-  registered in `src/Frontend.php` with the behavior `ClaudetteMcpAddTool`. Never send the logs of `post/protection` (tried passwords).
+  registered in `src/Frontend.php` with the behavior `ClaudetteMcpAddTool`. Never send the logs of `post/protection` (before 3.10 they held the tried password).
 * `src/Action.php`: action descriptor class.
 * `src/ActivityReport.php`: main class.
 * `src/ActivityReportAction.php`: register default activities and export mail formats.
@@ -49,6 +49,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 
 ## Pitfalls
 
+* Never log the password tried on a protected entry: logs go to the database, the dashboard, emails and the feed. `Install::cleanPasswords()` removes those saved before 3.10.
 * Table structure changes need a migration in `src/Install.php` (version compare), and must work on MySQL, PostgreSQL and SQLite.
 
 ## Testing

@@ -120,7 +120,7 @@ class ActivityReportAction
         $post->add(new Action(
             'protection',
             __('Post protection'),
-            __('An attempt failed on a passworded post with password "%s" at "%s"'),
+            __('An attempt failed on a passworded post at "%s"'),
             'urlHandlerServeDocument',
             self::postPasswordAttempt(...)
         ));
@@ -348,8 +348,8 @@ class ActivityReportAction
         if ($result['tpl'] !== 'password-form.html' || empty($_POST['password'])) {
             return;
         }
+        // Never log the tried password
         $logs = [
-            self::str($_POST['password']),
             Http::getSelfURI(),
         ];
         ActivityReport::instance()->addLog('post', 'protection', $logs);

@@ -43,10 +43,10 @@ Ouvrez le menu **Plugins › Journal d'activité**.
 
 ![Liste des enregistrements](img/journal.png)
 
-Chaque ligne donne le groupe, l'action, le message, la date et l'état de l'enregistrement. Les plus récents sont en haut.
+Chaque ligne donne le groupe, l'action, le message, la date et l'état de l'enregistrement. Les plus récents sont en haut. La colonne « État » est masquée par défaut : cochez-la dans vos préférences pour l'afficher (voir plus bas).
 
-* « pending » : l'enregistrement n'a pas encore été envoyé dans un rapport par email.
-* « reported » : il a été envoyé.
+* « en attente » : l'enregistrement n'a pas encore été envoyé dans un rapport par email.
+* « envoyé » : il a été envoyé.
 
 ### Filtres
 
@@ -91,7 +91,7 @@ Le rapport est un message qui résume les activités enregistrées depuis le der
 
 Sous le formulaire, la date du dernier rapport et celle du prochain sont indiquées. Tant qu'aucun rapport n'a été envoyé, le prochain part « lors d'une nouvelle activité ».
 
-Il n'y a pas de tâche planifiée : le rapport est envoyé quand une nouvelle activité est enregistrée et que le délai choisi est écoulé. Les enregistrements envoyés passent à l'état « reported ».
+Il n'y a pas de tâche planifiée : le rapport est envoyé quand une nouvelle activité est enregistrée et que le délai choisi est écoulé. Les enregistrements envoyés passent à l'état « envoyé ».
 
 ![Exemple de rapport HTML](img/rapport-email.png)
 

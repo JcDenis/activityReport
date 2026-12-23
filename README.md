@@ -17,7 +17,7 @@ A user guide with screenshots is available in French: [guide d'utilisation](http
 ## REQUIREMENTS
 
 * Dotclear 2.40
-* PHP 8.1+
+* PHP 8.2+
 * System permissions to add table on database
 * System permissions to send email (optionnal)
 * Dotclear admin permissions

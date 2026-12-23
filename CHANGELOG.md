@@ -1,3 +1,8 @@
+activityReport 3.10 - 2026.12.23
+===========================================================
+* [security] Do not log the password tried on a protected entry, and remove those already saved (#3)
+* [docs] User guide: status column, French labels, new screenshot of the log (#4)
+
 activityReport 3.9.1 - 2026.11.23
 ===========================================================
 * [new] Activity log for an AI assistant connected with ClaudetteMcp (list_activity)
